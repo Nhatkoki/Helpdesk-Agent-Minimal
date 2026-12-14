@@ -1,0 +1,18 @@
+Mode: OFFLINE fake model
+============================================================
+
+[Câu hỏi 1] Tôi muốn tra cứu đơn hàng "D1101"
+  [triage] {'intent': 'order_status', 'order_id': 'D1101', 'phone': None}
+  step 1: check_order({'order_id': 'D1101'}) -> {'found': True, 'order': {'order_id': 'D1101', 'phone': '0901234567', 'product': 'Tai nghe Bluetooth X1', 'quantity': 1, 'status': 'Đang giao hàng', 'eta': '2026-12-16'}}
+  [answer] DONE after 2 steps: Đơn D1101 (Tai nghe Bluetooth X1) hiện Đang giao hàng, dự kiến giao 2026-12-16.
+
+[Câu hỏi 2] Sản phẩm Tai nghe Bluetooth X1 còn bao nhiêu?
+  [triage] {'intent': 'check_stock', 'order_id': None, 'phone': None}
+  step 1: check_stock({'product_name': 'Tai nghe Bluetooth X1'}) -> {'found': True, 'items': [{'sku': 'SP01', 'name': 'Tai nghe Bluetooth X1', 'price': 450000, 'stock': 12}]}
+  [answer] DONE after 2 steps: Thông tin tồn kho: Tai nghe Bluetooth X1: còn 12 cái (giá 450,000đ)
+
+[Câu hỏi 3] Kiểm tra giúp tôi đơn hàng D9999 xem đang ở đâu
+  [triage] {'intent': 'order_status', 'order_id': 'D1101', 'phone': None}
+  step 1: check_order({'order_id': 'D9999'}) -> {'found': False, 'error': 'Không tìm thấy đơn hàng D9999'}
+  step 2: check_order({'order_id': 'D9999'}) -> {'found': False, 'error': 'Không tìm thấy đơn hàng D9999'}
+  [answer] STOPPED (loop detected in tool check_order) -> chuyển nhân viên hỗ trợ.
