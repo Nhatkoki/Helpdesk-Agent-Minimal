@@ -13,8 +13,7 @@ def _load_json(filename: str) -> list[dict]:
 
 
 def check_order(order_id: str) -> dict:
-    # Nếu thấy -> return {"found": True, "order": order}
-    # Nếu không thấy -> return {"found": False, "error": f"Không tìm thấy đơn hàng {order_id}"}
+    """Tra cứu đơn hàng theo mã đơn từ data/orders.json (chỉ đọc)."""
     for order in _load_json("orders.json"):
         if order_id.strip().upper() == order["order_id"]:
             return {"found": True, "order": order}
@@ -23,8 +22,7 @@ def check_order(order_id: str) -> dict:
 
 
 def check_stock(product_name: str) -> dict:
-    # Nếu thấy -> return {"found": True, "items": matches}
-    # Nếu không thấy -> return {"found": False, "error": f"Không tìm thấy sản phẩm '{product_name}'"}
+    """Kiểm tra tồn kho theo tên sản phẩm từ data/inventory.json (chỉ đọc)."""
     matches = []
     for product in _load_json("inventory.json"):
         if product_name.strip().lower() in product["name"].strip().lower():

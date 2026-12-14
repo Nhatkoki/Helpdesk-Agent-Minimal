@@ -87,29 +87,22 @@ def run_agent(
     while step < max_steps:
         step += 1
 
-        # TODO 5: Gọi chat(messages, TOOL_SCHEMAS, fake=fake_agent)
-        #         và lưu vào messages bằng assistant_msg(reply)
         reply = chat(messages, TOOL_SCHEMAS, fake=fake_agent)
         messages.append(assistant_msg(reply))
-        # TODO 6: Kiểm tra điều kiện dừng #1:
-        #         nếu reply["tool_calls"] rỗng -> return f"DONE (step {step}): {reply['content']}"
-        if not reply["tool_calls"]:                        # stop condition #1: final answer
+
+        # Điều kiện dừng #1: model trả lời xong (không gọi tool nữa)
+        if not reply["tool_calls"]:
             return f"DONE after {step} steps: {reply['content']}"
-        # TODO 7: Duyệt for call in reply["tool_calls"]:
-        #   a) Tạo key = call["name"] + json.dumps(call["args"], sort_keys=True)
-        #   b) Tăng seen[key] = seen.get(key, 0) + 1
-        #   c) Điều kiện dừng #3 (Loop Detector):
-        #      nếu max_repeats and seen[key] > max_repeats -> return thông báo loop detected + hand off
-        #   d) Thực thi tool: fn = TOOLS.get(call["name"])
-        #      result = fn(**call["args"]) if fn else {"error": f"unknown tool {call['name']}"}
-        #      print(f"  step {step}: {call['name']}({call['args']}) -> {result}")
-        #   e) Lưu kết quả: messages.append(tool_msg(call["id"], result))
-        for call in reply["tool_calls"]:                   # harness runs the tools
+
+        # Harness kiểm tra lặp và thực thi từng tool
+        for call in reply["tool_calls"]:
             key = call["name"] + json.dumps(call["args"], sort_keys=True)
             seen[key] = seen.get(key, 0) + 1
+
+            # Điều kiện dừng #3: Loop Detector (ngắt nếu gọi lặp quá max_repeats)
             if max_repeats and seen[key] > max_repeats:
-                return f"STOPPED (loop detected in tool {call["name"]}) -> chuyển nhân viên hỗ trợ."
-            
+                return f"STOPPED (loop detected in tool {call['name']}) -> chuyển nhân viên hỗ trợ."
+
             fn = TOOLS.get(call["name"])
             result = fn(**call["args"]) if fn else {"error": f"unknown tool {call['name']}"}
             print(f"  step {step}: {call['name']}({call['args']}) -> {result}")

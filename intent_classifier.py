@@ -22,9 +22,7 @@ def fake_classifier(messages, tools) -> dict:
 
 
 def parse_and_validate(raw: str) -> IntentClassification:
-    """Chuyển từ str -> json dict và validate, 
-    erroor -> Validation Error, ko thì trả về  model"""
-    # TODO: cắt từ '{' đến '}' rồi gọi IntentClassification.model_validate(json.loads(...))
+    """Cắt đoạn JSON từ '{' đến '}', parse dict và kiểm tra bằng Pydantic."""
     start, end = raw.find("{"), raw.rfind("}")
     if start == -1 or end == -1:
         raise ValueError("No JSON object found")

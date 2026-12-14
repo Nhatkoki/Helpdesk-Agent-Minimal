@@ -1,5 +1,5 @@
 from typing import Literal
-from pydantic import BaseModel, Field  # noqa: E402
+from pydantic import BaseModel, Field
 
 class IntentClassification(BaseModel):
     intent: Literal[
