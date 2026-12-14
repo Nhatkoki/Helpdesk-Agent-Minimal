@@ -1,0 +1,31 @@
+[
+  {
+    "order_id": "D1101",
+    "phone": "0901234567",
+    "product": "Tai nghe Bluetooth X1",
+    "quantity": 1,
+    "status": "Đang giao hàng",
+    "eta": "2026-12-16"
+  }
+,
+
+  {
+    "order_id": "D2122",
+    "phone": "072342342",
+    "product": "Tai nghe Bluetooth X7",
+    "quantity": 1,
+    "status": "Đã giao hàng",
+    "eta": "2026-12-01"
+  }
+,
+
+  {
+    "order_id": "D33222",
+    "phone": "123451231",
+    "product": "Tai nghe Bluetooth X6",
+    "quantity": 1,
+    "status": "Chờ xác nhận",
+    "eta": "2026-12-16"
+  }
+
+]

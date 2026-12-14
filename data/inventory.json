@@ -1,0 +1,22 @@
+[
+  {
+    "sku": "SP01",
+    "name": "Tai nghe Bluetooth X1",
+    "price": 450000,
+    "stock": 12
+  },
+
+  {
+    "sku": "SP06",
+    "name": "Tai nghe Bluetooth X6",
+    "price": 400000,
+    "stock": 1
+  },
+
+  {
+    "sku": "SP07",
+    "name": "Tai nghe Bluetooth X7",
+    "price": 550000,
+    "stock": 0
+  }
+]
